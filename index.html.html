@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HevoGuard</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* RESET & VARIABLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #0d1119;
+      --text-light: #e8eef1;
+      --accent-neon: #00f3ff;
+      --accent-green: #20ffb0;
+      --shadow-neon: rgba(0,255,255,0.2);
+      --radius: 20px;
+      --section-gap: 100px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* HERO SECTION */
+    header {
+      padding-top: var(--section-gap);
+      padding-bottom: var(--section-gap);
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .hero-left {
+      flex: 1 1 500px;
+    }
+
+    .hero-right {
+      flex: 1 1 500px;
+      text-align: center;
+    }
+
+    .hero-left h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+    }
+
+    .hero-left p {
+      font-size: 1.2rem;
+      margin-top: 16px;
+      max-width: 500px;
+    }
+
+    .btn {
+      margin-top: 32px;
+      padding: 16px 36px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #00f3ff, #20ffb0);
+      color: #0d1119;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--shadow-neon);
+    }
+
+    .mockup-img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: var(--radius);
+      /*box-shadow: 0 0 30px var(--shadow-neon);*/
+    }
+
+    /* FEATURES SECTION */
+    section {
+      padding-top: var(--section-gap);
+      padding-bottom: var(--section-gap);
+    }
+
+    .feature-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      margin-bottom: 80px;
+      flex-wrap: wrap;
+    }
+
+    .feature-block.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .feature-text {
+      flex: 1 1 500px;
+    }
+
+    .feature-text h3 {
+      color: var(--accent-green);
+      font-size: 1.6rem;
+    }
+
+    .feature-text p {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #e0f4e8;
+    }
+
+    .feature-img {
+      flex: 1 1 500px;
+      text-align: center;
+    }
+
+    .feature-img img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: var(--radius);
+      /*box-shadow: 0 0 30px rgba(0,255,180,0.2);*/
+    }
+
+    /* SCROLL ANIMATION */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.7s ease-out;
+    }
+
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-flex, .feature-block, .feature-block.reverse {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .mockup-img, .feature-img img {
+        max-width: 100%;
+        margin-top: 30px;
+      }
+
+      .hero-left h1 {
+        font-size: 2.4rem;
+      }
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: #888;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER SECTION -->
+  <header>
+    <div class="container">
+      <div class="hero-flex" data-animate>
+
+        <!-- LEFT: Logo, Title, Description -->
+        <div class="hero-left">
+          <div style="margin-bottom: 24px;">
+            <img src="img/hevo-logo.png" alt="HevoGuard Logo" style="max-height: 70px;">
+          </div>
+
+          <h1>
+            <span style="color: rgb(21, 181, 75);">Hevo</span><span style="color: #535353;">Guard</span>
+          </h1>
+
+          <p>
+            <strong>HevoGuard</strong> is an intelligent agricultural decision-support mobile
+      application developed to assist farmers, researchers, and land managers in
+      making accurate land-management and crop-planning decisions. The application
+      integrates agro-ecological zone information, land suitability analysis, and
+      land degradation risk assessments to provide location-specific management
+      recommendations.
+          </p>
+
+          <a href="assets/HevoGuard.apk" class="btn">Download App</a>
+        </div>
+
+        <!-- RIGHT: App Screenshot -->
+        <div class="hero-right">
+          <img src="img/mockup.png" alt="App Mockup" class="mockup-img">
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES SECTION -->
+  <section>
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.6rem; color:#20ffb0; margin-bottom:60px;" data-animate>
+        App Features
+      </h2>
+
+      <!-- Feature 1 -->
+      <div class="feature-block" data-animate>
+        <div class="feature-text">
+          <h3>🗺️ Street & Satellite Views</h3>
+          <p>Easily switch between Street View and Satellite View modes to obtain the most suitable map visualization for your task, allowing clear identification of roads, field boundaries, vegetation cover, terrain features, and surrounding land-use conditions for more accurate field planning and decision-making.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature1.png" alt="Street and Satellite View">
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-block reverse" data-animate>
+        <div class="feature-text">
+          <h3>📍 Instant GPS Location</h3>
+          <p>Instantly identify your precise current location with a single tap using built-in GPS positioning, enabling accurate on-site assessments, field feasibility evaluations, and location-specific planning without the need for manual coordinate entry.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature2.png" alt="GPS Location Finder">
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-block" data-animate>
+        <div class="feature-text">
+          <h3>🔍 Adjustable Polygon Opacity</h3>
+          <p>Adjust polygon transparency dynamically to clearly visualize underlying land features such as terrain patterns, field boundaries, vegetation cover, and infrastructure while simultaneously viewing feasibility or suitability layers for more accurate spatial interpretation and planning.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature3.png" alt="Polygon Opacity Control">
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-block reverse" data-animate>
+        <div class="feature-text">
+          <h3>🌱 Plot-Level Feasibility</h3>
+          <p>Tap any rubber plot on the map to instantly view its feasibility or suitability classification, along with detailed, location-specific management recommendations and guidance designed to support informed planning and productivity improvement.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature4.png" alt="Rubber Plot Feasibility">
+        </div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-block" data-animate>
+        <div class="feature-text">
+          <h3>📘 Clear Map Legend</h3>
+          <p>The built-in interactive legend clearly explains each classification category using intuitive colors and labels, enabling users to quickly understand map layers, interpret feasibility classes, and make faster, more confident planning decisions.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature5.png" alt="Feasibility Map Legend">
+        </div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-block reverse" data-animate>
+        <div class="feature-text">
+          <h3>🔎 Zoom Controls</h3>
+          <p>Easily zoom in and out using intuitive map controls to examine fine-scale field details or switch to a broader regional view, allowing users to analyze land patterns, boundaries, and surrounding landscape conditions more effectively.</p>
+        </div>
+        <div class="feature-img">
+          <img src="img/feature6.png" alt="Zoom Controls">
+        </div>
+      </div>
+<!-- Feature 7 -->
+<div class="feature-block" data-animate>
+  <div class="feature-text">
+    <h3>🌐 Bilingual Recommendations</h3>
+    <p>Strategic agricultural recommendations are provided in both <strong>Sinhala</strong> and <strong>English</strong>, ensuring that farmers, extension officers, and land managers across Sri Lanka can easily understand and apply location-specific guidance regardless of their preferred language.</p>
+  </div>
+  <div class="feature-img">
+    <img src="img/feature7.png" alt="Bilingual Support">
+  </div>
+</div>
+
+<!-- Feature 8 -->
+<div class="feature-block reverse" data-animate>
+  <div class="feature-text">
+    <h3>📍 Small Plot View by DS Division</h3>
+    <p>Quickly activate a dedicated visualization layer displaying rubber plots smaller than 1 hectare, organized by Divisional Secretariat (DS) divisions, enabling more focused planning, targeted monitoring, and effective smallholder land-management decision-making.</strong> categorized by <strong>Divisional Secretariat divisions</strong> for focused planning.</p>
+  </div>
+  <div class="feature-img">
+    <img src="img/feature8.png" alt="Small Plot DS Division Layer">
+  </div>
+</div>
+
+<!-- Feature 9 -->
+<div class="feature-block" data-animate>
+  <div class="feature-text">
+    <h3>🖱️ Touch Points for Recommendations</h3>
+    <p>ap any feasibility point on the map to instantly access its detailed <strong>strategic management recommendations</strong>, automatically generated based on the location’s land suitability class, agro-ecological conditions, and associated management requirements.</p>
+  </div>
+  <div class="feature-img">
+    <img src="img/feature9.png" alt="Interactive Polygon Touch">
+  </div>
+</div>
+
+    </div>
+  </section>
+
+
+
+
+  
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 HevoGuard • Smart decisions start with smart data.
+  </footer>
+
+  <!-- SCROLL ANIMATION SCRIPT -->
+  <script>
+    const animated = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    animated.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
